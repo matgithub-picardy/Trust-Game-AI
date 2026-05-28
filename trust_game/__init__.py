@@ -165,14 +165,15 @@ class BaseQuiz(Page):
     @staticmethod
     def vars_for_template(player: Player):
         """Génère des valeurs aléatoires pour personnaliser les questions du quiz pour chaque joueur."""
-        player.x = random.randint(2, 10)
+        if player.field_maybe_none("x") is None:
+            player.x = random.randint(2, 10)
 
-        mult = C.MULTIPLIER
-        max_choice = mult * C.ENDOWMENT
-        choice_list = [x for x in range(mult, max_choice + 1) if x % mult == 0]
-        player.y = random.choice(choice_list)
+            mult = C.MULTIPLIER
+            max_choice = mult * C.ENDOWMENT
+            choice_list = [x for x in range(mult, max_choice + 1) if x % mult == 0]
+            player.y = random.choice(choice_list)
 
-        player.z = random.randint(1, player.y)
+            player.z = random.randint(1, player.y)
         return {
             "participant": player.participant,
             "x": player.x,
@@ -206,10 +207,11 @@ class BaseQuiz(Page):
                     "Réponse incorrecte. Relisez les instructions."
                 )
 
-        if values["q3_a_final"] != 4:
+        correct_q3_a = C.ENDOWMENT - 2 + 1
+        if values["q3_a_final"] != correct_q3_a:
             player.error_count += 1
             if player.error_count < C.MAX_QUIZ_ERRORS:
-                errors["q3_a_final"] = "Revoir le calcul : 5€ - 2€ + 1€ = 4€."
+                errors["q3_a_final"] = f"Revoir le calcul : {C.ENDOWMENT}€ - 2€ + 1€ = {correct_q3_a}€."
             else:
                 errors["q3_a_final"] = "Réponse incorrecte. Relisez les instructions."
 

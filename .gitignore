@@ -10,7 +10,7 @@ docs
 .venv/
 venv/
 ENV/
-
+z.txt
 # Ignorer fichiers système macOS
 .DS_Store
 
