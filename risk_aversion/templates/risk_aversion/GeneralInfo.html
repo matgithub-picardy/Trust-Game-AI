@@ -8,19 +8,18 @@
     <h3>Cette étape comprend :</h3>
     <ul class="steps-list">
         <li>
-            <i class="fa-solid fa-check" class="icon--success"></i> Une tâche rémunérée qui vous permettra de gagner 
-            <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong>
+            <i class="fa-solid fa-check" class="icon--success"></i> Une tâche rémunérée vous permettant de gagner <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong>
         </li>
-        <li><i class="fa-solid fa-dice" class="icon--ink"></i> Une série de décisions mettant en jeu tout ou partie des {{ C.ENDOWMENT | to0 }} que vous aurez gagnés.</li>
-        <li>
-            Tous les montants sont exprimés directement en euros (€).
-        </li>
+        <li><i class="fa-solid fa-dice" class="icon--ink"></i> Une série de décisions mettant en jeu tout ou partie des <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong> gagnés</li>
+
     </ul>
 
+    Tous les montants sont exprimés directement en euros (€). <br>  <br>
+
     <div class="alert-box">
-        <p><i class="fa-solid fa-lightbulb" class="icon--rust"></i> À la fin de cette série de jeux, <strong>une seule de vos décisions</strong> est tirée au sort pour déterminer votre gain ou perte final.</p>
-        
-        <p><span class="alert-note">Cela signifie que chaque décision compte : il est donc important de répondre à chaque décision avec attention.</span></p>
+        <p><i class="fa-solid fa-lightbulb" class="icon--rust"></i> À la fin de cette série de décisions, <strong>une seule de vos décisions</strong> sera tirée au sort pour déterminer votre gain ou votre perte final. </p>
+            
+        <p>Chaque décision compte : <span class="alert-note">il est donc important de répondre à chaque décision avec attention.</span></p>
     </div>
 
     <div class="button-container">        {{ next_button }}

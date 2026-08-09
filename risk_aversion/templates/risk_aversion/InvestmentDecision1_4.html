@@ -1,13 +1,183 @@
 {% extends "global/Page.html" %}
 {% block title %}Décision {{ player.confirmed_decision_count }} - Investissez{% endblock %}
+
 {% block content %}
 
 <span class="eyebrow">Décision n°{{ real_current_decision }}</span>
 
 <div class="alert-box">
-    Vous pouvez tester les effets potentiels des différents choix possibles en cliquant sur les valeurs du menu déroulant. 
-    Votre <strong>décision</strong> ne sera <strong>définitive qu’après</strong> avoir <strong>cliqué</strong> sur le <strong>bouton « validez votre choix »</strong> en bas de l’écran.
-    Ainsi, vous pouvez <strong>tester</strong> les effets potentiels des différents choix possibles en <strong>cliquant</strong> sur les valeurs du <strong>menu</strong> déroulant <strong>sans cliquer</strong> sur le <strong>bouton</strong> « validez votre choix ». 
+    <strong>{{ decision_context.icon }} {{ decision_context.title }}</strong><br>
+    {{ decision_context.description }}
+</div>
+
+<p class="game-description"> Le tirage au sort de la décision donnant lieu à votre rémunération finale n’a lieu qu’à la fin de tous les jeux. Vous disposez donc toujours à ce stade de vos <strong>1 500 points initiaux</strong>. </p>
+
+<div class="alert-box">
+    <strong>Avec 500 de vos 1 500 points, vous pouvez :</strong> 
+    
+    {% if real_current_decision == 1 or real_current_decision == 3 %} 
+        <ul> 
+            <li>conserver les 500 points ;</li> 
+            <li>OU investir tout ou partie des 500 points dans un jeu de hasard.</li>
+        </ul> 
+        
+    {% else %}
+        <ul>
+            <li>ne rien faire et perdre les 500 points ;</li> 
+            <li>OU investir tout ou partie des 500 points dans un jeu de hasard.</li>
+        </ul>
+    {% endif %}
+</div>
+
+<h5>
+    <i class="fa-solid fa-magnifying-glass" class="icon--ink"></i> Comment fonctionne le jeu de hasard ?
+</h5>
+
+{% if real_current_decision == 1 or real_current_decision == 2 %} 
+
+    <p class="game-description">
+        Une urne contient <strong>60 boules</strong> : <strong>30 boules JAUNES</strong> <span class="ball yellow"></span> et <strong>30 boules VIOLETTES</strong> <span class="ball purple"></span>.
+    </p>
+    
+    {% include "risk_aversion/urn_known.html" %}
+    
+{% else %}
+    
+    <p class="game-description">
+        Une urne contient <strong>60 boules</strong> : des boules JAUNES <span class="ball yellow"></span> et/ou VIOLETTES <span class="ball purple"></span>.
+    </p>
+    
+    <div class="alert-box">
+        <strong>Attention :</strong> vous ne savez pas combien il y a de boules de chaque couleur dans l’urne. Il peut y avoir entre 0 et 60 boules JAUNES et entre 0 et 60 boules VIOLETTES.
+    </div>
+    
+    {% include "risk_aversion/urn_unknown.html" %}
+    
+{% endif %}
+
+<p>
+    On tire au hasard une boule de l’urne. Deux possibilités se présentent à vous :
+</p>
+
+{% if real_current_decision == 1 or real_current_decision == 3 %} 
+
+    <div class="options-list">
+        
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball yellow"></span>
+            </div>
+            <div class="option-text">
+                Tirage <strong>JAUNE</strong> : vous <strong>GAGNEZ 3 FOIS</strong> les points investis.
+            </div>
+        </div>
+        
+        <div class="option-item">
+            <div class="option-icon"> <span class="ball purple"></span>
+            </div>
+            <div class="option-text"> Tirage <strong>VIOLET</strong> : vous <strong>PERDEZ</strong> les points investis.
+            </div>
+        </div>
+    </div>
+            
+{% else %}
+
+    <div class="options-list">
+        
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball yellow"></span>
+            </div>
+            <div class="option-text"> Tirage <strong>JAUNE</strong> : vous <strong>RÉCUPÉREZ</strong> les points investis et réduisez donc votre perte d’autant.
+            </div>
+        </div>
+        <div class="option-item">
+            <div class="option-icon"> <span class="ball purple"></span>
+            </div>
+            <div class="option-text"> Tirage <strong>VIOLET</strong> : vous <strong>PERDEZ 3 FOIS</strong> les points investis, en plus des points non-investis, et aggravez donc votre perte d’autant.
+            </div>
+        </div>
+    </div>
+            
+{% endif %}
+
+<br>
+
+<h5>Exemple avec 150 points investis et 350 points non-investis</h5>
+
+
+{% if real_current_decision == 1 or real_current_decision == 3 %}
+
+    <div class="options-list">
+
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball yellow"></span>
+            </div>
+            <div class="option-text">
+                <strong>Tirage JAUNE :</strong>
+                vous gagnez 3 × 150 points = 450 points.
+                En plus des 1000 points conservés des 1500 points initiaux
+                et des 350 points conservés de cette décision, vous avez :
+                <strong>1000 + 350 + 450 = 1800 points</strong>.
+            </div>
+        </div>
+
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball purple"></span>
+            </div>
+            <div class="option-text">
+                <strong>Tirage VIOLET :</strong>
+                vous perdez les 150 points investis et ne gagnez donc rien.
+                En plus des 1000 points conservés des 1500 points initiaux,
+                il vous reste les 350 points conservés :
+                <strong>1000 + 350 = 1350 points</strong>.
+            </div>
+        </div>
+
+    </div>
+
+{% else %}
+
+    <div class="options-list">
+
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball yellow"></span>
+            </div>
+            <div class="option-text">
+
+                {% if real_current_decision == 2 %}
+                    <strong>Tirage JAUNE :</strong>
+                    vous récupérez les 150 points investis et vous perdez les 350 points non-investis.
+                {% else %}
+                    <strong>Tirage JAUNE :</strong>
+                    vous perdez les 350 points non-investis.
+                {% endif %}
+
+                Vous obtenez donc :
+                <strong>1500 - 350 = 1150 points</strong>.
+            </div>
+        </div>
+
+        <div class="option-item">
+            <div class="option-icon">
+                <span class="ball purple"></span>
+            </div>
+            <div class="option-text">
+                <strong>Tirage VIOLET :</strong>
+                vous perdez les 350 points non-investis
+                + (3 × 150) = 800 points.
+                Vous obtenez donc :
+                <strong>1500 - 800 = 700 points</strong>.
+            </div>
+        </div>
+
+    </div>
+
+{% endif %}
+
 </div>
 
 <div class="experiment-card">
@@ -16,10 +186,22 @@
 
             <h5><strong>Combien souhaitez-vous investir ?</strong></h5>
 
+            <div class="alert-box">
+                Vous pouvez tester les effets des différents choix en déplaçant le curseur ci-dessous. Votre <strong>décision ne sera validée</strong> qu’après avoir cliqué sur le <strong>bouton « VALIDEZ VOTRE CHOIX »</strong> en bas de l’écran.
+            </div>
+
             <div class="token-input">
                 <div class="token-input__row">
                     <div class="token-input__slider-wrap">
-                        <input type="range" id="amount_slider" name="{{ field_name }}" min="0" max="{{ C.MAX_INVESTMENT }}" value="0" step="1" required>
+                        <input
+                            type="range"
+                            id="amount_slider"
+                            name="{{ field_name }}"
+                            min="0"
+                            max="{{ C.MAX_INVESTMENT }}" 
+                            value="0"
+                            step="1"
+                            required>
                     </div>
                 </div>
                 <div id="amount_error" class="token-input__error">
@@ -34,6 +216,8 @@
                 <h3>Résumé de votre investissement</h3>
                 <p id="kept" class="kept-amount"></p>
             </div>
+
+            <br>
 
             <div class="outcomes">
                 <h4>Vos gains après tirage :</h4>

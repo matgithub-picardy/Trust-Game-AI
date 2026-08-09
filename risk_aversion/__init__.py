@@ -260,15 +260,17 @@ def display_logic(player: Player) -> bool:
     i = player.get_real_index()
     if i is None:
         return False
-    max = C.MAX_INVESTMENT
-    result = (
-        i <= 4
-        or (i == 5 and player.dec_risque_gain == max)
-        or (i == 6 and player.dec_ambig_gain == max)
-        or (i == 7 and player.dec_risque_perte == 0)
-        or (i == 8 and player.dec_ambig_perte == 0)
+
+    if i <= 4:
+        return True
+
+    has_complementary_decisions = (
+        player.dec_risque_gain == C.MAX_INVESTMENT
+        and player.dec_ambig_gain == C.MAX_INVESTMENT
+        and player.dec_risque_perte == 0
+        and player.dec_ambig_perte == 0
     )
-    return result
+    return has_complementary_decisions
 
 
 # utilisée pour debugger
@@ -293,6 +295,40 @@ def getTemplate(player: Player) -> dict:
             player.field_maybe_none("dec_comp_risque_perte"),
             player.field_maybe_none("dec_comp_ambig_perte"),
         ],
+    }
+
+
+def get_decision_context(player: Player) -> dict:
+    """Retourne un contexte textuel spécifique pour chaque décision 1-4."""
+    real_index = player.get_real_index()
+    if real_index == 1:
+        return {
+            "title": "Gain sous risque",
+            "description": "Vous choisissez le montant à investir dans un jeu où la probabilité connue est de 50 % pour gagner et 50 % pour perdre.",
+            "icon": "⚖️",
+        }
+    if real_index == 2:
+        return {
+            "title": "Gain sous ambiguïté",
+            "description": "Vous choisissez le montant à investir dans un jeu où la répartition des boules est inconnue, ce qui rend l’issue ambiguë.",
+            "icon": "❓",
+        }
+    if real_index == 3:
+        return {
+            "title": "Perte sous risque",
+            "description": "Vous choisissez le montant à investir dans un jeu où vous pouvez perdre un montant fixe ou conserver votre argent.",
+            "icon": "📉",
+        }
+    if real_index == 4:
+        return {
+            "title": "Perte sous ambiguïté",
+            "description": "Vous choisissez le montant à investir dans un jeu où la probabilité exacte de perte est inconnue.",
+            "icon": "⚠️",
+        }
+    return {
+        "title": "Décision",
+        "description": "Choisissez l’option qui vous semble la plus adaptée à ce scénario.",
+        "icon": "🎲",
     }
 
 
@@ -364,7 +400,10 @@ def profit_1_2(invested: int, ball_color: str) -> int:
 
 def profit_3_4(invested: int, ball_color: str) -> int:
     kept = C.MAX_INVESTMENT - invested
-    return -kept if ball_color == "yellow" else -(3 * invested + kept)
+    base_loss = 2 * C.MAX_INVESTMENT - invested
+    if ball_color == "yellow":
+        return -base_loss
+    return -(3 * invested + base_loss)
 
 
 def profit_5_8(current_decision: int, invested: str, ball_color: str) -> int:
@@ -562,7 +601,10 @@ class InvestmentDecision1_4(Page):
     @staticmethod
     def vars_for_template(player: Player):
         i = getattr(player, f"real_index_{player.current_decision}")
-        return getTemplate(player) | {"field_name": C.FIELD_MAP[i]}
+        return getTemplate(player) | {
+            "field_name": C.FIELD_MAP[i],
+            "decision_context": get_decision_context(player),
+        }
 
     @staticmethod
     def error_message(player: Player, values):

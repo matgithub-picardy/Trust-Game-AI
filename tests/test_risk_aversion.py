@@ -6,6 +6,7 @@ from risk_aversion import (
     display_logic,
     get_ball_color,
     get_final_decision,
+    get_decision_context,
     profit_1_2,
     profit_3_4,
     profit_5_8,
@@ -47,6 +48,30 @@ def test_get_real_index():
     for i in range(1, 9):
         result = player.get_real_index(i)
         assert result == lst[i - 1]
+
+
+def test_get_decision_context_for_first_decisions():
+    """Vérifie que chaque décision 1-4 affiche un contexte explicite différent."""
+    player = Player()
+    set_real_index(player, [1, 2, 3, 4, 5, 6, 7, 8])
+
+    player.current_decision = 1
+    context = get_decision_context(player)
+    assert context["title"] == "Gain sous risque"
+    assert "probabilité connue" in context["description"]
+
+    player.current_decision = 2
+    context = get_decision_context(player)
+    assert context["title"] == "Gain sous ambiguïté"
+    assert "inconnue" in context["description"]
+
+    player.current_decision = 3
+    context = get_decision_context(player)
+    assert context["title"] == "Perte sous risque"
+
+    player.current_decision = 4
+    context = get_decision_context(player)
+    assert context["title"] == "Perte sous ambiguïté"
 
 
 def test_get_all_real_index():
