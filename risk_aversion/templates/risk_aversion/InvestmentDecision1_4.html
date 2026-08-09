@@ -15,7 +15,7 @@
 <div class="alert-box">
     <strong>Avec 500 de vos 1 500 points, vous pouvez :</strong> 
     
-    {% if real_current_decision == 1 or real_current_decision == 3 %} 
+    {% if real_current_decision == 1 or real_current_decision == 2 %} 
         <ul> 
             <li>conserver les 500 points ;</li> 
             <li>OU investir tout ou partie des 500 points dans un jeu de hasard.</li>
@@ -33,7 +33,7 @@
     <i class="fa-solid fa-magnifying-glass" class="icon--ink"></i> Comment fonctionne le jeu de hasard ?
 </h5>
 
-{% if real_current_decision == 1 or real_current_decision == 2 %} 
+{% if real_current_decision == 1 or real_current_decision == 3 %} 
 
     <p class="game-description">
         Une urne contient <strong>60 boules</strong> : <strong>30 boules JAUNES</strong> <span class="ball yellow"></span> et <strong>30 boules VIOLETTES</strong> <span class="ball purple"></span>.
@@ -59,7 +59,7 @@
     On tire au hasard une boule de l’urne. Deux possibilités se présentent à vous :
 </p>
 
-{% if real_current_decision == 1 or real_current_decision == 3 %} 
+{% if real_current_decision == 1 or real_current_decision == 2 %} 
 
     <div class="options-list">
         
@@ -106,7 +106,7 @@
 <h5>Exemple avec 150 points investis et 350 points non-investis</h5>
 
 
-{% if real_current_decision == 1 or real_current_decision == 3 %}
+{% if real_current_decision == 1 or real_current_decision == 2 %}
 
     <div class="options-list">
 
@@ -149,11 +149,15 @@
             <div class="option-text">
 
                 {% if real_current_decision == 2 %}
+                
                     <strong>Tirage JAUNE :</strong>
                     vous récupérez les 150 points investis et vous perdez les 350 points non-investis.
+                
                 {% else %}
+
                     <strong>Tirage JAUNE :</strong>
                     vous perdez les 350 points non-investis.
+                
                 {% endif %}
 
                 Vous obtenez donc :
