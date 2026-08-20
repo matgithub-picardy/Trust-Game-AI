@@ -11,7 +11,6 @@ from otree.api import *
 import random
 import config
 
-
 class C(BaseConstants):
     """Constantes globales pour la mesure d'aversion au risque."""
 
@@ -500,6 +499,9 @@ def go_back_live_method(player, data):
         return {player.id_in_group: {"go_back_success": True}}
 
 
+def format_points(value):
+    return f"{int(value):,}".replace(",", " ") + " points"
+
 class GeneralInfo(Page):
     live_method = go_back_live_method
 
@@ -513,14 +515,14 @@ class GeneralInfo(Page):
             "exemple1_euros": int(exemple1 * rate),
             "exemple2": exemple2,
             "exemple2_euros": int(exemple2 * rate),
+            "endowment_display": format_points(C.ENDOWMENT),
         }
 
     # Génère aléatoirement le chiffre à compter
     @staticmethod
     def before_next_page(player: Player, timeout_happened):
         player.init_real_index()
-        player.target_digit = random.randint(0, 9)
-
+        player.target_digit = random.choice([0, 1, 2, 4, 5, 6, 7, 8, 9])
 
 class CountDigitTask(Page):
     live_method = go_back_live_method
@@ -531,13 +533,14 @@ class CountDigitTask(Page):
     def error_message(player: Player, values):
         correct_count = C.PI_DIGITS.count(str(player.target_digit))
         if values["pi_count"] != correct_count:
-            return f"Incorrect. Réessayez."
+            return f"Le nombre saisi ne correspond pas au comptage attendu. Merci de recompter et de soumettre à nouveau votre réponse."
 
     @staticmethod
     def vars_for_template(player: Player):
         return getTemplate(player) | dict(
             pi_digits=C.PI_DIGITS,
             digit=player.target_digit,
+            endowment_display=format_points(C.ENDOWMENT),
         )
 
     @staticmethod
@@ -554,28 +557,9 @@ class TaskSuccess(Page):
 
     @staticmethod
     def vars_for_template(player: Player):
-        return getTemplate(player)
-
-
-class InvestmentConfirm(Page):
-
-    @staticmethod
-    def is_displayed(player: Player):
-        result = display_logic(player)
-        if not result:  # incrémente ici car on ne passera pas par before_next_page
-            player.current_decision += 1
-        return result
-
-    @staticmethod
-    def before_next_page(player: Player, timeout_happened):
-        if player.current_decision <= 8:
-            player.current_decision += 1
-            player.confirmed_decision_count += 1
-
-    @staticmethod
-    def vars_for_template(player: Player):
-        return getTemplate(player)
-
+        return getTemplate(player) | dict(
+            payoff_display=format_points(player.payoff),
+        )
 
 class InvestmentIntro1_4(Page):
     live_method = go_back_live_method
@@ -586,8 +570,11 @@ class InvestmentIntro1_4(Page):
 
     @staticmethod
     def vars_for_template(player: Player):
-        return {"ball_number_per_color": C.BALL_NUMBER // 2} | getTemplate(player)
-
+        return {
+            "ball_number_per_color": C.BALL_NUMBER // 2,
+            "payoff_display": format_points(player.payoff),
+            "max_investment_display": format_points(C.MAX_INVESTMENT),
+            } | getTemplate(player)
 
 class InvestmentDecision1_4(Page):
     live_method = go_back_live_method
@@ -651,6 +638,24 @@ class InvestmentDecision5_8(Page):
             "field_name": C.FIELD_MAP[player.get_real_index()],
         }
 
+class InvestmentConfirm(Page):
+
+    @staticmethod
+    def is_displayed(player: Player):
+        result = display_logic(player)
+        if not result:  # incrémente ici car on ne passera pas par before_next_page
+            player.current_decision += 1
+        return result
+
+    @staticmethod
+    def before_next_page(player: Player, timeout_happened):
+        if player.current_decision <= 8:
+            player.current_decision += 1
+            player.confirmed_decision_count += 1
+
+    @staticmethod
+    def vars_for_template(player: Player):
+        return getTemplate(player)
 
 class TirageFinal(Page):
 

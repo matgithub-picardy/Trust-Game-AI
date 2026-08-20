@@ -7,31 +7,43 @@
         <div class="success-section">
             <div class="success-icon">🎉</div>
             <p class="success-message">
-                <strong>Félicitations ! Vous avez gagné <span class="highlight">{{ player.payoff | to0 }}</span>.</strong>
+                <strong>Félicitations ! Vous avez gagné <span class="highlight">{{ payoff_display }}</span>.</strong>
             </p>
         </div>
 
-        <div class="intro-section">
-            <p class="task-description">
-               Ce gain vous servira lors d'une série de jeux de hasard (entre 4 et 8 jeux). Au cours de chaque jeu, vous devrez prendre une décision. <br> <br>
+       <div class="intro-section">
+        <p class="task-description">
+            Vous allez maintenant prendre <strong>une série de décisions</strong>.
+        </p>
+        
+        <p class="task-description">
+            Pour <strong>chacune</strong> de ces décisions, vous disposerez de la totalité de vos <span class="highlight">{{ payoff_display }}</span> comme s'il s'agissait à chaque fois de votre première décision.
+        </p>
 
-                Vos décisions sont indépendantes les unes des autres : ce que vous choisissez dans un jeu n'a aucune influence sur vos gains et pertes dans les autres jeux. Ainsi, à chaque nouveau jeu, tout se passe comme si vous recommenciez avec vos {{ player.payoff | to0 }} de départ. <br> <br>
+        <p class="task-description">
+            Vos décisions sont <strong>indépendantes</strong> : le choix que vous faites dans une décision n'a aucune influence sur les autres décisions.
+        </p>
 
-                À la fin de l'expérimentation, une seule de vos décisions sera tirée au sort pour déterminer votre gain final. 
-            </p>
-        </div>
-
+    </div>
+        
         <div class="alert-box">
-            <div class="alert-icon"><i class="fa-solid fa-triangle-exclamation" class="icon--rust"></i></div>
+            <div class="alert-icon">
+                <i class="fa-solid fa-triangle-exclamation icon--rust"></i>
+            </div>
             <div class="alert-content">
                 <p>
-                    Il est essentiel de <strong>traiter chaque décision avec attention</strong> comme si elle seule comptait.
+                    <strong>À la fin de l'expérimentation, une seule de vos décisions sera tirée au sort pour déterminer votre gain final.</strong>
                 </p>
+                <p>
+                    Vous ne savez pas à l'avance laquelle sera choisie : abordez donc <strong>chaque décision comme si elle était la seule qui compte</strong>.
+        </p>
             </div>
         </div>
+
     </div>
 
-    <div class="button-container">        {{ next_button }}
+    <div class="button-container">
+        {{ next_button }}
     </div>
 </div>
 

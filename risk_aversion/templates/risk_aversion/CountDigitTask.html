@@ -13,22 +13,22 @@
     <li>7 : 12 </li>
     <li>8 : 25 </li>
     <li>9 : 23 </li>
-</ul>
+</ul>   
 <div class="experiment-card">
     <div class="info-card">
         <div class="intro-section">
             <p class="intro-text">
                 Vous allez maintenant accomplir une tâche qui vous permettra de gagner
-                <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong>.
+                <strong class="highlight">{{ endowment_display }}</strong>.
             </p>
+            
             <p class="task-description">
-                Trouver le nombre d'occurrences du chiffre
-                <strong class="digit-highlight">{{ digit }}</strong> dans les <strong>200</strong> premières
-                décimales du nombre π :
+                Comptez le nombre de fois où le chiffre <strong class="digit-highlight">{{ digit }}</strong> apparaît dans les <strong>200</strong> premières décimales du nombre π ci-dessous.
             </p>
+        
         </div>
 
-        <div class="pi-section">
+        <div class="pi-section">    
             <div class="pi-digits">
                 π = 3, {{ pi_digits }}
             </div>
@@ -37,6 +37,11 @@
         <div class="form-section">
             <div class="form-group">{{ formfields }}</div>
         </div>
+
+        <p class="task-description">
+            <strong class="highlight">Votre réponse doit être exacte.</strong> Si le nombre saisi est incorrect, un message vous invitera à recompter avant de pouvoir continuer.
+        </p>
+        
     </div>
 
     <div class="button-container">        {{ next_button }}

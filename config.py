@@ -50,7 +50,7 @@ ADMIN_PASSWORD = os.environ.get("ADMIN_KEY") or os.environ.get(
 
 LANGUAGE_CODE = "fr"  # Langue par défaut de l'interface
 
-USE_POINTS = False  # Si True, utilise des points au lieu de la monnaie réelle
+USE_POINTS = True  # Si True, utilise des points au lieu de la monnaie réelle
 
 REAL_WORLD_CURRENCY_CODE = "EUR"  # Code de la monnaie réelle utilisée (ex: EUR)
 
@@ -258,9 +258,9 @@ GPT_SYSTEM_PROMPTS = {  # Instructions (Prompts système) définissant la person
 # 6. RISK AVERSION — Mesure de l'aversion au risque
 # =============================================================================
 
-RA_ENDOWMENT = 15  # Dotation initiale pour la tâche d'aversion au risque
+RA_ENDOWMENT = 1500  # Dotation initiale pour la tâche d'aversion au risque
 
-RA_MAX_INVESTMENT = 5  # Investissement maximum autorisé dans cette tâche
+RA_MAX_INVESTMENT = 500  # Investissement maximum autorisé dans cette tâche
 
 RA_BALL_NUMBER = 60  # Nombre de boules dans l'urne pour le tirage au sort
 

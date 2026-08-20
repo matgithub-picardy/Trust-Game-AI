@@ -3,13 +3,13 @@
 
 
 {% block global_styles %}
-<!-- Font Awesome CDN — Icônes professionnelles -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVJkEZSMUkrQ6usKu8zTg6oj+Am+aME+aCEQ7ry2+zchyQOxJ3ybVHN3ub8DA7cQPvtQoEvFepA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<!-- Google Fonts CDN — Rouille & Parchemin -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Mono:wght@400;500&family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{% static 'style.css' %}">
+<!-- Font Awesome — hébergé localement -->
+<link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}" />
+
+<!-- Polices — hébergées localement -->
+<link rel="stylesheet" href="{% static 'fonts/fonts.css' %}" />
+
+<link rel="stylesheet" href="{% static 'style.css' %}" />
 {% endblock %}
 
 {% block global_scripts %}

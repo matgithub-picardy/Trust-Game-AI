@@ -1,5 +1,5 @@
 {% extends "global/Page.html" %}
-{% block title %}Décision {{ player.confirmed_decision_count }} - Investissez{% endblock %}
+{% block title %}Décision {{ player.confirmed_decision_count }} {% endblock %}
 
 {% block content %}
 
@@ -149,16 +149,14 @@
             <div class="option-text">
 
                 {% if real_current_decision == 2 %}
-                
                     <strong>Tirage JAUNE :</strong>
                     vous récupérez les 150 points investis et vous perdez les 350 points non-investis.
                 
                 {% else %}
-
                     <strong>Tirage JAUNE :</strong>
                     vous perdez les 350 points non-investis.
                 
-                {% endif %}
+                    {% endif %}
 
                 Vous obtenez donc :
                 <strong>1500 - 350 = 1150 points</strong>.

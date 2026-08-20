@@ -1,83 +1,157 @@
 {% extends "global/Page.html" %}
-{% block title %}Instructions pour vos 4 prochaines décisions{% endblock %}
 
+{% block title %}
+Instructions pour vos décisions à venir
+{% endblock %}
 
 {% block content %}
 
-<div class="alert-box">
-Le tirage au sort de la décision qui vous attribuera votre rémunération finale aura lieu à la fin de l'ensemble des jeux. À ce stade, <strong>vous disposez donc toujours  de vos {{ player.payoff | to0 }} initiaux</strong>.
+<div class="intro-section">
+
+    <p class="task-description">
+      Vous allez maintenant participer à des jeux de hasard au cours desquels vous devrez prendre une série de <strong>4 décisions</strong>.
+    </p>
+
+    <p class="task-description">
+      Pour chaque décision, vous pourrez choisir d'utiliser ou non une partie des <span class="highlight">{{ payoff_display }}</span> gagnés à l'étape précédente.
+    </p>
+
 </div>
 
-<div class="experiment-card">
-  <div class="info-card">
-    <div class="intro-section">
-      <p class="intro-text">
-        Pour vos 4 prochaines décisions, vous devrez choisir le montant que vous souhaitez investir dans un jeu de hasard en misant <strong class="highlight">entre 0 et {{ C.MAX_INVESTMENT }}€</strong>. <br> <br>Selon le jeu, vous pourrez :
-      </p>
 
-      <div class="options-list">
-          <div class="option-item">
-              <div class="option-icon"><i class="fa-solid fa-coins" class="icon--rust"></i></div>
-              <div class="option-text">conserver votre argent ou en perdre un montant fixe.</div>
-          </div>
-          <div class="option-item">
-              <div class="option-icon"><i class="fa-solid fa-dice" class="icon--ink"></i></div>
-              <div class="option-text">OU investir la totalité ou une partie de cet argent dans le tirage d'une urne.</div>
-          </div>
-      </div>
-    </div>
+<div class="game-section">
 
-    <div class="game-section">
-      <h5><i class="fa-solid fa-magnifying-glass" class="icon--ink"></i> Comment fonctionne le jeu de hasard ?</h5>
+  <h2>
+      <i class="fa-solid fa-dice icon--ink"></i>
+      Comment fonctionne le jeu de hasard ?
+  </h2>
 
-      <p class="game-description">
-        Une urne contient un total de <strong>{{ C.BALL_NUMBER }} boules</strong>, réparties entre <strong>JAUNES</strong> <span class="ball yellow"></span> et <strong>VIOLETTES</strong> <span class="ball purple"></span>.
-      </p>
+  <!-- ÉTAPE 1 -->
 
-      <div class="image-container">
-        <img src="https://i.imgur.com/CF4Tl4o.png" width="185">
-      </div>
-
-      <p>Selon la décision qui vous sera présentée, la répartition des boules variera :</p>
-      <ul>
-        <li>Soit vous <strong>connaîtrez</strong> la répartition : il y aura exactement {{ ball_number_per_color }} boules <span class="ball yellow"></span> et {{ ball_number_per_color }} boules <span class="ball purple"></span> (soit 1 chance sur 2).</li>
-        <li>Soit la répartition sera <strong>inconnue</strong> : le nombre de boules <span class="ball yellow"></span> et <span class="ball purple"></span> sera caché (entre 0 et {{ C.BALL_NUMBER }} chacune).</li>
-      </ul>
-
-      <p>A chaque décision, la boule <strong>JAUNE</strong> sera favorable à votre investissement, tandis que la boule <strong>VIOLETTE</strong> vous sera défavorable.</p>
-
-      <div class="options-list">
-        <div class="option-item">
-          <div class="option-icon"><span class="ball yellow"></span></div>
-          <div class="option-text">tirage <strong>JAUNE</strong> : vous <strong>gagnez</strong> (ou récupérez) 3 fois ou 1 fois votre investissement selon la variante.</div>
-        </div>
-        <div class="option-item">
-          <div class="option-icon"><span class="ball purple"></span></div>
-          <div class="option-text">tirage <strong>VIOLET</strong> : vous <strong>perdez</strong> votre investissement (ou aggravez la perte).</div>
-        </div>
-      </div>
-
-      <p>Prenez le temps de bien lire chaque scénario avant d'investir.</p>
-
+  <div class="option-icon">
+      <i class="fa-solid fa-1"></i> <strong>Vous découvrez les règles du jeu.</strong>
   </div>
 
- </div>
+  <div class="option-text">
+      Une urne contient des boules <strong>JAUNES</strong> <span class="ball yellow"></span> et des boules <strong>VIOLETTES</strong> <span class="ball purple"></span>. Le résultat du jeu – gain ou perte selon la décision à prendre – dépend du tirage d'une boule dans l'urne :
+  </div>
 
- <div class="button-container">    {{ next_button }}
- </div>
+  {% include "risk_aversion/urn_demo2.html" %}
 
+
+  <!-- ÉTAPE 2 : URNE -->
+
+  <div class="option-icon">
+      <i class="fa-solid fa-2"></i> <strong>Vous observez la répartition des boules.</strong>
+  </div>
+
+  <div class="option-text">
+    <div class="alert-box">
+      <div class="alert-icon">
+        <i class="fa-solid fa-triangle-exclamation icon--rust"></i>
+      </div>
+      
+      <div class="alert-content">
+        
+        <p>
+          <strong>IMPORTANT :</strong> La répartition des boules JAUNES <span class="ball yellow"></span> et VIOLETTES <span class="ball purple"></span> dans l'urne peut varier :
+        </p>
+        
+        <ul>
+          <li>
+            pour certaines décisions, <strong>vous connaîtrez</strong> cette répartition ;
+          </li>
+          
+          <li>
+            pour d'autres décisions, <strong>vous ne connaîtrez pas</strong> cette répartition.
+          </li>
+        </ul>
+      
+      </div>
+    </div>
+  </div>
+
+  <!-- ÉTAPE 3 -->
+  <div class="option-icon">
+      <i class="fa-solid fa-3"></i> <strong>Vous décidez d'investir.</strong>
+  </div>
+
+  <div class="option-text">
+      Parmi les <span class="highlight">{{ payoff_display }}</span> dont vous disposez, vous décidez combien de points vous souhaitez investir pour la décision en cours. Selon la couleur de la boule tirée, votre investissement pourrait vous faire gagner ou perdre des points. 
+  </div>
+
+  <br>
+
+  <!-- ÉTAPE 4 -->
+  <div class="option-icon">
+      <i class="fa-solid fa-4"></i> <strong>Vous passez à la décision suivante.</strong>
+  </div>
+
+  <div class="option-text">
+      Aucune boule n'est tirée à ce moment-là : votre choix est simplement enregistré et vous passez directement à la décision suivante.
+      
+      <br> <br>
+
+      <strong>À la fin de l'expérimentation, seule la décision tirée au sort détermine votre gain final.</strong> C'est seulement à ce moment-là qu'une boule est tirée dans l'urne correspondante.
+  </div>
+
+</div> <!-- fermeture de la 1re .game-section : "Comment fonctionnent les jeux de hasard ?" -->
+
+<br>
+
+
+<div class="game-section">
+
+    <h5>
+        <i class="fa-solid fa-lightbulb icon--rust"></i>
+        À RETENIR
+    </h5>
+
+    <div class="steps-list">
+            <div class="option-icon">
+                <i class="fa-solid fa-1"></i> Votre choix d'investissement
+            </div>
+            <div class="option-text">
+                <strong>Pour chaque décision</strong>, vous choisissez
+                combien de points vous souhaitez investir dans un jeu de hasard.
+            </div>
+            <br>
+            <div class="option-icon">
+                <i class="fa-solid fa-2"></i> Une seule boule tirée
+            </div>
+            <div class="option-text">
+                Si la décision sélectionnée à la fin est une décision où vous avez investi, <strong>une boule est alors tirée</strong> au hasard dans l'urne correspondante pour déterminer votre gain ou votre perte.
+            </div>
+      </div>
+
+    <div class="alert-box">
+
+        <div class="alert-content">
+          <div class="alert-icon">
+            <i class="fa-solid fa-triangle-exclamation icon--rust"></i>
+          </div>
+          <p>
+            <strong>  Aucune boule n'est tirée immédiatement après chaque décision.</strong>
+          </p>
+          
+          <p>
+            Vous ne savez pas à l'avance quelle décision sera sélectionnée au hasard : traitez donc <strong>chaque décision comme si elle était celle qui sera retenue</strong>.
+          </p>
+
+        </div>
+
+    </div>
+
+</div> <!-- fermeture de la 2e .game-section : "À retenir" -->
+
+
+<div class="button-container">
+    {{ next_button }}
 </div>
-
-
 
 {% endblock %}
 
+
 {% block scripts %}
-<script>
-function liveRecv(data) {
-    if (data.go_back_success) {
-        window.location.reload();
-    }
-}
-</script>
+
 {% endblock %}

@@ -5,24 +5,34 @@
 
 <div class="experiment-card">
 
+    <p class="intro-text">
+        Vous passez maintenant à l'étape du <strong>Jeu de l'urne</strong>.
+        Dans cette étape, vous allez prendre une série de décisions impliquant le tirage d'une boule dans une urne.
+    </p>
+
     <h3>Cette étape comprend :</h3>
-    <ul class="steps-list">
-        <li>
-            <i class="fa-solid fa-check" class="icon--success"></i> Une tâche rémunérée vous permettant de gagner <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong>
-        </li>
-        <li><i class="fa-solid fa-dice" class="icon--ink"></i> Une série de décisions mettant en jeu tout ou partie des <strong class="highlight">{{ C.ENDOWMENT | to0 }}</strong> gagnés</li>
+    <div class="steps-list">
+        <p>
+            <i class="fa-solid fa-check icon--success" aria-hidden="true"></i> une tâche rémunérée qui vous permettra de gagner <strong class="highlight"> {{ endowment_display }}</strong>.
+        </p>
+        <p>
+            <i class="fa-solid fa-dice icon--ink" aria-hidden="true"></i> une série de décisions où vous pourrez utiliser une partie ou la totalité des <strong class="highlight"> {{ endowment_display }}</strong> gagnés.
+        </p>
 
-    </ul>
+    </div>
 
-    Tous les montants sont exprimés directement en euros (€). <br>  <br>
+    Tous les montants sont exprimés en <strong>points</strong>. Les points seront convertis en euros (€) à la fin du jeu selon un taux de conversion qui vous sera précisé avant la fin du jeu.
+    
+    <br><br>
 
     <div class="alert-box">
-        <p><i class="fa-solid fa-lightbulb" class="icon--rust"></i> À la fin de cette série de décisions, <strong>une seule de vos décisions</strong> sera tirée au sort pour déterminer votre gain ou votre perte final. </p>
+        <p><i class="fa-solid fa-lightbulb icon--rust" aria-hidden="true"></i> À la fin de la série de décisions, <strong>une seule de vos décisions</strong> sera tirée au sort pour déterminer votre gain ou votre perte final. </p>
             
         <p>Chaque décision compte : <span class="alert-note">il est donc important de répondre à chaque décision avec attention.</span></p>
     </div>
 
-    <div class="button-container">        {{ next_button }}
+    <div class="button-container">
+        {{ next_button }}
     </div>
 </div>
 
