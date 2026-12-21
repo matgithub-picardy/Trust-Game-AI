@@ -263,13 +263,7 @@ def display_logic(player: Player) -> bool:
     if i <= 4:
         return True
 
-    has_complementary_decisions = (
-        player.dec_risque_gain == C.MAX_INVESTMENT
-        and player.dec_ambig_gain == C.MAX_INVESTMENT
-        and player.dec_risque_perte == 0
-        and player.dec_ambig_perte == 0
-    )
-    return has_complementary_decisions
+    return player.condition_met(i)
 
 
 # utilisée pour debugger
@@ -591,6 +585,8 @@ class InvestmentDecision1_4(Page):
         return getTemplate(player) | {
             "field_name": C.FIELD_MAP[i],
             "decision_context": get_decision_context(player),
+            "payoff_display": format_points(player.payoff),
+            "max_investment_display": format_points(C.MAX_INVESTMENT),
         }
 
     @staticmethod
@@ -636,6 +632,7 @@ class InvestmentDecision5_8(Page):
             "rows": zip(["A", "B", "C", "D"], get_boxes(known), get_results(win)),
             "li_items": get_li_items_5_8(known),
             "field_name": C.FIELD_MAP[player.get_real_index()],
+            "payoff_display": format_points(player.payoff),
         }
 
 class InvestmentConfirm(Page):

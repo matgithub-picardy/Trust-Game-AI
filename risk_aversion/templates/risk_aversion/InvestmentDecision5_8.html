@@ -8,15 +8,17 @@
 <span class="eyebrow">Décision n°{{ real_current_decision }}</span>
 
 <div class="alert-box">
-La décision donnant lieu à votre rémunération finale n’étant tirée au sort parmi toutes vos décisions qu’à la fin de la première partie, 
-vous disposez donc toujours à ce stade de vos <strong>{{ player.payoff | to0 }}</strong> initiaux.
+  Vous devez prendre ici une décision. <br><br>
+  
+  Vous disposez toujours de vos <strong class="highlight">{{ payoff_display }}</strong> initiaux, la décision donnant lieu à votre rémunération finale n’étant tirée au sort parmi toutes vos décisions qu’à la fin de la première partie.
 </div>
 
-<p>Vous allez maintenant choisir un <strong>tirage au sort parmi plusieurs tirages possibles</strong>.</p>
 <p>
-    Chaque tirage correspond à une urne contenant des boules de couleurs
-    différentes : JAUNE <span class="ball yellow"></span> , VIOLETTE <span class="ball purple"></span> ou BLEUE <span class="ball blue"></span> {% if real_current_decision == 6 or
-    real_current_decision == 8 %} mais vous ne connaissez pas le nombre. {% endif %}<br />
+  Vous allez maintenant choisir une <strong>urne parmi plusieurs urnes</strong> pour déteminer le tirage au sort qui sera effectué pour cette décision.
+</p>
+
+<p>
+    Chaque urne contient des boules de couleurs différentes : JAUNE <span class="ball yellow"></span> , VIOLETTE <span class="ball purple"></span> ou BLEUE <span class="ball blue"></span> {% if real_current_decision == 6 or real_current_decision == 8 %} mais vous ne connaissez pas le nombre. {% endif %}<br />
     La couleur tirée détermine le montant que vous gagnez.
   </p>
   <ul>

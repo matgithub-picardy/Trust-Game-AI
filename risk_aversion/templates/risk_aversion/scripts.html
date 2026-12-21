@@ -35,7 +35,7 @@
     const pl_invested = isPlural(invested);
     let s;
 
-    result = "Vous misez <strong> "+ invested +" </strong>€ et conservez <strong>" + kept_value + "</strong>€";
+    result = "Sur les " + max_investment + " points que vous pouvez investir, vous décidez d'investir <strong> "+ invested +"</strong> points et conservez <strong>" + kept_value + "</strong> points" ;
 
     if (current_decision == 3 || current_decision == 4) {
       if(kept_value != 0 ) {
@@ -63,11 +63,11 @@
   function update_D1_D2(kept_value, invested) {
     const pl_kept = isPlural(kept_value);
     const pl_invested = isPlural(invested)
-    const yellow = kept_value + "€ conservé" + pl_kept +
-    " + 3 x " + invested + "€ gagné" + pl_invested + " = " +
-      (kept_value + 3 * invested) + "€";
+    const yellow = kept_value + " point"+ pl_kept +" conservé" + pl_kept +
+    " + 3 x " + invested + " point" + pl_invested + " gagné" + pl_invested + " = " +
+      (kept_value + 3 * invested) + " points";
 
-    const purple = kept_value + "€ conservé" + pl_kept;
+    const purple = kept_value + " point conservé" + pl_kept;
 
     return { yellow, purple };
   }
@@ -78,14 +78,14 @@
     const pl_invested = isPlural(invested);
 
     if ( invested == "0" || invested == "") {
-      yellow = purple = "Vous perdez les " + max_investment + "€";
+      yellow = purple = "Vous perdez les " + max_investment + " points";
     } else {
-      yellow = purple = "Vous perdez " + kept_value + "€ non-investi" + pl_kept;
-      stringEnd = " (au lieu des " + max_investment + "€ initiaux)";
+      yellow = purple = "Vous perdez " + kept_value + " point" + pl_kept + " non-investi" + pl_kept;
+      stringEnd = " (au lieu des " + max_investment + " points initiaux)";
 
       yellow += stringEnd;
 
-      purple +=" + 3 x " + invested + "€ investi" + pl_invested + " ="+ kept_value + "+"+ 3*invested + "="+(kept_value + 3 * invested) + "€ perdus" + stringEnd;
+      purple +=" + 3 x " + invested + " point" + pl_invested + " investi" + pl_invested + " = "+ kept_value + " + "+ 3*invested + " = "+(kept_value + 3 * invested) + " points perdus" + stringEnd;
     }
     return { yellow, purple };
   }

@@ -5,33 +5,30 @@
 
 <span class="eyebrow">Décision n°{{ real_current_decision }}</span>
 
-<div class="alert-box">
-    <strong>{{ decision_context.icon }} {{ decision_context.title }}</strong><br>
-    {{ decision_context.description }}
-</div>
+<p class="alert-box"> Le tirage au sort de la décision donnant lieu à votre rémunération finale n’a lieu qu’à la fin de tous les jeux. Vous disposez donc toujours à ce stade de vos <strong>{{ payoff_display }} initiaux</strong>. </p>
 
-<p class="game-description"> Le tirage au sort de la décision donnant lieu à votre rémunération finale n’a lieu qu’à la fin de tous les jeux. Vous disposez donc toujours à ce stade de vos <strong>1 500 points initiaux</strong>. </p>
-
-<div class="alert-box">
-    <strong>Avec 500 de vos 1 500 points, vous pouvez :</strong> 
+<div>
+    <strong>Avec {{ max_investment_display }} de vos {{ payoff_display }}, vous pouvez :</strong> 
     
     {% if real_current_decision == 1 or real_current_decision == 2 %} 
         <ul> 
-            <li>conserver les 500 points ;</li> 
-            <li>OU investir tout ou partie des 500 points dans un jeu de hasard.</li>
+            <li>investir une partie ou la totalité des {{ max_investment_display }} dans un jeu de hasard ;</li> 
+            <li>OU ne pas investir et conserver les {{ max_investment_display }}.</li>
         </ul> 
         
     {% else %}
         <ul>
-            <li>ne rien faire et perdre les 500 points ;</li> 
-            <li>OU investir tout ou partie des 500 points dans un jeu de hasard.</li>
+            <li>investir une partie ou la totalité des {{ max_investment_display }} dans un jeu de hasard ;</li> 
+            <li>OU ne pas investir et perdre les {{ max_investment_display }}.</li>
         </ul>
     {% endif %}
 </div>
 
-<h5>
-    <i class="fa-solid fa-magnifying-glass" class="icon--ink"></i> Comment fonctionne le jeu de hasard ?
-</h5>
+<br>
+
+<h2>
+    <i class="fa-solid fa-magnifying-glass icon--ink"></i> Comment fonctionne le jeu de hasard ?
+</h2>
 
 {% if real_current_decision == 1 or real_current_decision == 3 %} 
 
@@ -56,7 +53,7 @@
 {% endif %}
 
 <p>
-    On tire au hasard une boule de l’urne. Deux possibilités se présentent à vous :
+    On tire au hasard une boule de l’urne. Deux tirages sont possibles :
 </p>
 
 {% if real_current_decision == 1 or real_current_decision == 2 %} 
@@ -117,9 +114,9 @@
             <div class="option-text">
                 <strong>Tirage JAUNE :</strong>
                 vous gagnez 3 × 150 points = 450 points.
-                En plus des 1000 points conservés des 1500 points initiaux
+                En plus des 1 000 points conservés des 1 500 points initiaux
                 et des 350 points conservés de cette décision, vous avez :
-                <strong>1000 + 350 + 450 = 1800 points</strong>.
+                <strong>1 000 + 350 + 450 = 1 800 points</strong>.
             </div>
         </div>
 
@@ -130,9 +127,9 @@
             <div class="option-text">
                 <strong>Tirage VIOLET :</strong>
                 vous perdez les 150 points investis et ne gagnez donc rien.
-                En plus des 1000 points conservés des 1500 points initiaux,
+                En plus des 1 000 points conservés des 1 500 points initiaux,
                 il vous reste les 350 points conservés :
-                <strong>1000 + 350 = 1350 points</strong>.
+                <strong>1 000 + 350 = 1 350 points</strong>.
             </div>
         </div>
 
@@ -159,7 +156,7 @@
                     {% endif %}
 
                 Vous obtenez donc :
-                <strong>1500 - 350 = 1150 points</strong>.
+                <strong>1 500 - 350 = 1 150 points</strong>.
             </div>
         </div>
 
@@ -172,15 +169,13 @@
                 vous perdez les 350 points non-investis
                 + (3 × 150) = 800 points.
                 Vous obtenez donc :
-                <strong>1500 - 800 = 700 points</strong>.
+                <strong>1 500 - 800 = 700 points</strong>.
             </div>
         </div>
 
     </div>
 
 {% endif %}
-
-</div>
 
 <div class="experiment-card">
     <div class="decision-card">
@@ -189,7 +184,7 @@
             <h5><strong>Combien souhaitez-vous investir ?</strong></h5>
 
             <div class="alert-box">
-                Vous pouvez tester les effets des différents choix en déplaçant le curseur ci-dessous. Votre <strong>décision ne sera validée</strong> qu’après avoir cliqué sur le <strong>bouton « VALIDEZ VOTRE CHOIX »</strong> en bas de l’écran.
+                Pour prendre une décision, vous pouvez faire glisser le curseur. Vous pouvez visualiser l'effet de votre décision d'investissement. Votre décision ne sera validée <strong>qu’après avoir cliqué sur le bouton « VALIDEZ VOTRE CHOIX »</strong> en bas de l’écran.
             </div>
 
             <div class="token-input">
@@ -199,9 +194,9 @@
                             type="range"
                             id="amount_slider"
                             name="{{ field_name }}"
-                            min="0"
+                            min="-1"
                             max="{{ C.MAX_INVESTMENT }}" 
-                            value="0"
+                            value="-1"
                             step="1"
                             required>
                     </div>
@@ -215,14 +210,14 @@
 
         <div class="preview-section" id="preview">
             <div class="preview-header">
-                <h3>Résumé de votre investissement</h3>
+                <h2>Votre décision</h2>
                 <p id="kept" class="kept-amount"></p>
             </div>
 
             <br>
 
             <div class="outcomes">
-                <h4>Vos gains après tirage :</h4>
+                <h3>Vos gains pour cette décision :</h3>
                 <div class="outcome-list">
                     <div class="outcome-item">
                         <div class="option-icon"><span class="ball yellow"></span></div>
