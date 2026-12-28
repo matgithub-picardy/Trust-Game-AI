@@ -8,6 +8,12 @@
 
   function updateMessage() {
     const invested = selectInput.value;
+    if (invested === "-1") {
+      kept.innerHTML = "Déplacez le curseur pour répartir les " + max_investment + " points entre points investis et points non-investis.";
+      gains_if_yellow.textContent = "";
+      gains_if_purple.textContent = "";
+      return;
+    }
     const kept_value = max_investment - invested;
     kept.innerHTML = updateKept(kept_value);
     let result;
@@ -35,17 +41,15 @@
     const pl_invested = isPlural(invested);
     let s;
 
-    result = "Sur les " + max_investment + " points que vous pouvez investir, vous décidez d'investir <strong> "+ invested +"</strong> points et conservez <strong>" + kept_value + "</strong> points" ;
-
-    if (current_decision == 3 || current_decision == 4) {
-      if(kept_value != 0 ) {
-        if(pl_kept)
-          s = " qui seront définitivement perdus";
-        else
-        s = " qui sera définitivement perdu";
-
-        result += s;
-      }
+  if (current_decision == 3 || current_decision == 4) {
+      // Décisions de perte : les points non investis sont perdus à coup sûr
+      if (kept_value == 0)
+        result = "Sur " + max_investment + " points, vous investissez <strong>" + invested + "</strong> points. Vous ne perdez des points que si une boule VIOLETTE est tirée";
+      else
+        result = "Sur " + max_investment + " points, vous investissez <strong>" + invested + "</strong> point" + pl_invested + ". " + (pl_kept ? "Les" : "Le") + " <strong>" + kept_value + "</strong> point" + pl_kept + " non-investi" + pl_kept + " " + (pl_kept ? "seront perdus" : "sera perdu") + " quelle que soit la boule tirée";
+    } else {
+      // Décisions de gain
+      result = "Sur " + max_investment + " points, vous investissez <strong>" + invested + "</strong> point" + pl_invested + " et conservez <strong>" + kept_value + "</strong> point" + pl_kept;
     }
 
     return result + ".";
@@ -67,7 +71,7 @@
     " + 3 x " + invested + " point" + pl_invested + " gagné" + pl_invested + " = " +
       (kept_value + 3 * invested) + " points";
 
-    const purple = kept_value + " point conservé" + pl_kept;
+    const purple = kept_value + " point" + pl_kept + " conservé" + pl_kept;
 
     return { yellow, purple };
   }
@@ -91,7 +95,7 @@
   }
 
   if (selectInput) {
-    selectInput.addEventListener("change", updateMessage);
+    selectInput.addEventListener("input", updateMessage);
     document.addEventListener("DOMContentLoaded", updateMessage);
   }
 </script>

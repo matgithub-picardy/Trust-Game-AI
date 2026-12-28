@@ -5,35 +5,40 @@
 
 <span class="eyebrow">Décision n°{{ real_current_decision }}</span>
 
-<p class="alert-box"> Le tirage au sort de la décision donnant lieu à votre rémunération finale n’a lieu qu’à la fin de tous les jeux. Vous disposez donc toujours à ce stade de vos <strong>{{ payoff_display }} initiaux</strong>. </p>
-
 <div>
-    <strong>Avec {{ max_investment_display }} de vos {{ payoff_display }}, vous pouvez :</strong> 
+    Vous participez maintenant à un jeu de décision où une boule est extraite au hasard d'une urne. Vous possédez toujours à ce stade vos <strong>{{ payoff_display }}</strong> initiaux. 
+    
+    <br>
+    <br>
+
+    Avec <strong>{{ max_investment_display }}</strong> de vos {{ payoff_display }}, vous pouvez : 
     
     {% if real_current_decision == 1 or real_current_decision == 2 %} 
         <ul> 
-            <li>investir une partie ou la totalité des {{ max_investment_display }} dans un jeu de hasard ;</li> 
-            <li>OU ne pas investir et conserver les {{ max_investment_display }}.</li>
+            <li>investir une partie ou la totalité des {{ max_investment_display }}.</li> 
+            <li>OU ne pas investir les {{ max_investment_display }} et les conserver.</li>
         </ul> 
         
     {% else %}
         <ul>
-            <li>investir une partie ou la totalité des {{ max_investment_display }} dans un jeu de hasard ;</li> 
-            <li>OU ne pas investir et perdre les {{ max_investment_display }}.</li>
+            <li>investir une partie ou la totalité des {{ max_investment_display }}.</li> 
+            <li>OU ne pas investir les {{ max_investment_display }} et les perdre.</li>
         </ul>
     {% endif %}
 </div>
 
+<p class="alert-box"> Une seule de vos décisions sera tirée au sort à la fin de tous les jeux pour calculer votre rémunération finale. Vous connaîtrez à ce moment votre rémunération finale.</p>
+
 <br>
 
 <h2>
-    <i class="fa-solid fa-magnifying-glass icon--ink"></i> Comment fonctionne le jeu de hasard ?
+    <i class="fa-solid fa-magnifying-glass icon--ink"></i> Comment fonctionne le jeu ?
 </h2>
 
 {% if real_current_decision == 1 or real_current_decision == 3 %} 
 
     <p class="game-description">
-        Une urne contient <strong>60 boules</strong> : <strong>30 boules JAUNES</strong> <span class="ball yellow"></span> et <strong>30 boules VIOLETTES</strong> <span class="ball purple"></span>.
+        L'urne contient <strong>60 boules</strong>, <strong>30 JAUNES</strong> <span class="ball yellow"></span> et <strong>30 VIOLETTES</strong> <span class="ball purple"></span>.
     </p>
     
     {% include "risk_aversion/urn_known.html" %}
@@ -41,11 +46,11 @@
 {% else %}
     
     <p class="game-description">
-        Une urne contient <strong>60 boules</strong> : des boules JAUNES <span class="ball yellow"></span> et/ou VIOLETTES <span class="ball purple"></span>.
+        L'urne contient <strong>60 boules</strong> JAUNES <span class="ball yellow"></span> ou VIOLETTES <span class="ball purple"></span>.
     </p>
     
     <div class="alert-box">
-        <strong>Attention :</strong> vous ne savez pas combien il y a de boules de chaque couleur dans l’urne. Il peut y avoir entre 0 et 60 boules JAUNES et entre 0 et 60 boules VIOLETTES.
+        <strong>Attention :</strong> la répartition des boules dans l'urne vous est inconnue. Vous ne connaissez pas le nombre de boules de chaque couleur dans l’urne. Il peut y avoir entre 0 et 60 boules JAUNES et entre 0 et 60 boules VIOLETTES.
     </div>
     
     {% include "risk_aversion/urn_unknown.html" %}
@@ -53,7 +58,7 @@
 {% endif %}
 
 <p>
-    On tire au hasard une boule de l’urne. Deux tirages sont possibles :
+    Deux tirages possibles :
 </p>
 
 {% if real_current_decision == 1 or real_current_decision == 2 %} 
@@ -65,14 +70,14 @@
                 <span class="ball yellow"></span>
             </div>
             <div class="option-text">
-                Tirage <strong>JAUNE</strong> : vous <strong>GAGNEZ 3 FOIS</strong> les points investis.
+                Tirage d'une boule <strong>JAUNE</strong> : vous <strong>GAGNEZ 3 FOIS</strong> les points investis.
             </div>
         </div>
         
         <div class="option-item">
             <div class="option-icon"> <span class="ball purple"></span>
             </div>
-            <div class="option-text"> Tirage <strong>VIOLET</strong> : vous <strong>PERDEZ</strong> les points investis.
+            <div class="option-text"> Tirage d'une boule <strong>VIOLETTE</strong> : vous <strong>PERDEZ</strong> les points investis.
             </div>
         </div>
     </div>
@@ -85,13 +90,13 @@
             <div class="option-icon">
                 <span class="ball yellow"></span>
             </div>
-            <div class="option-text"> Tirage <strong>JAUNE</strong> : vous <strong>RÉCUPÉREZ</strong> les points investis et réduisez donc votre perte d’autant.
+            <div class="option-text"> Tirage d'une boule <strong>JAUNE</strong> : vous <strong>RÉCUPÉREZ</strong> les points investis et réduisez donc votre perte d’autant.
             </div>
         </div>
         <div class="option-item">
             <div class="option-icon"> <span class="ball purple"></span>
             </div>
-            <div class="option-text"> Tirage <strong>VIOLET</strong> : vous <strong>PERDEZ 3 FOIS</strong> les points investis, en plus des points non-investis, et aggravez donc votre perte d’autant.
+            <div class="option-text"> Tirage d'une boule <strong>VIOLETTE</strong> : vous <strong>PERDEZ 3 FOIS</strong> les points investis, en plus des points non-investis, et aggravez donc votre perte d’autant.
             </div>
         </div>
     </div>
@@ -100,7 +105,7 @@
 
 <br>
 
-<h5>Exemple avec 150 points investis et 350 points non-investis</h5>
+<h5>Un exemple où vous investissez 150 points sur 500.</h5>
 
 
 {% if real_current_decision == 1 or real_current_decision == 2 %}
@@ -184,8 +189,18 @@
             <h5><strong>Combien souhaitez-vous investir ?</strong></h5>
 
             <div class="alert-box">
-                Pour prendre une décision, vous pouvez faire glisser le curseur. Vous pouvez visualiser l'effet de votre décision d'investissement. Votre décision ne sera validée <strong>qu’après avoir cliqué sur le bouton « VALIDEZ VOTRE CHOIX »</strong> en bas de l’écran.
+                Prenez votre décision en faisant glisser le curseur ci-dessous et validez votre décision <strong>en cliquant sur le bouton « VALIDEZ VOTRE CHOIX »</strong> en bas de l’écran.
             </div>
+
+        </div>
+
+        <div class="preview-section" id="preview">
+            <div class="preview-header">
+                <h2>Votre décision</h2>
+                <p id="kept" class="kept-amount"></p>
+            </div>
+
+            <br>
 
             <div class="token-input">
                 <div class="token-input__row">
@@ -206,15 +221,7 @@
                 </div>
             </div>
 
-        </div>
-
-        <div class="preview-section" id="preview">
-            <div class="preview-header">
-                <h2>Votre décision</h2>
-                <p id="kept" class="kept-amount"></p>
-            </div>
-
-            <br>
+            
 
             <div class="outcomes">
                 <h3>Vos gains pour cette décision :</h3>

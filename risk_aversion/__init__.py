@@ -393,10 +393,9 @@ def profit_1_2(invested: int, ball_color: str) -> int:
 
 def profit_3_4(invested: int, ball_color: str) -> int:
     kept = C.MAX_INVESTMENT - invested
-    base_loss = 2 * C.MAX_INVESTMENT - invested
     if ball_color == "yellow":
-        return -base_loss
-    return -(3 * invested + base_loss)
+        return -kept
+    return -(3 * invested + kept)
 
 
 def profit_5_8(current_decision: int, invested: str, ball_color: str) -> int:
