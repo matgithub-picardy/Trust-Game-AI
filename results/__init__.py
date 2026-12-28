@@ -13,8 +13,8 @@ class C(BaseConstants):
     PLAYERS_PER_GROUP = None
     NUM_ROUNDS = 1
 
-    SHOW_UP_FEE = cu(config.SHOW_UP_FEE)
-    CONVERSION_RATE = config.CONVERSION_RATE
+    # SHOW_UP_FEE = cu(config.SHOW_UP_FEE)
+    # CONVERSION_RATE = config.CONVERSION_RATE
 
 
 class Subsession(BaseSubsession):
@@ -38,52 +38,39 @@ class Results(Page):
     """Page finale récapitulant l'ensemble des gains de la session expérimentale."""
 
     def vars_for_template(player: Player):
-        """Agrège les résultats stockés dans participant.vars et calcule le gain final."""
-        player.gain_total = C.SHOW_UP_FEE
+        """Récupère les résultats de participant.vars et calcule la rémunération finale."""
+        from payments import compute_payment
+
+        def eur(x):
+            return f"{x:.2f}".replace(".", ",") + " €"
 
         vars = player.participant.vars
-        gain_risk_aversion = cu(vars["total_risk_aversion"])
+        pay = compute_payment(vars)
+        player.gain_euros = pay["total_eur"]
 
-        tg_role = vars.get("tg_role")
-        vars_tg = {}
-
-        if tg_role:
-            endowment = int(vars.get("tg_endowment"))
-            mult = int(vars.get("tg_multiplier"))
-            sent = int(vars.get("tg_sent"))
-            sent_back = int(vars.get("tg_sent_back"))
-
-            if tg_role == "A":
-                tg_gain = cu(endowment - sent + sent_back)
-            else:
-                tg_gain = cu(mult * sent - sent_back)
-
-            player.gain_total += tg_gain
-
-            vars_tg = {
-                "tg_endowment": endowment,
-                "tg_sent": sent,
-                "tg_multiplier": mult,
-                "tg_sent_back": sent_back,
-                "tg_gain": int(tg_gain),
-            }
-
-        player.gain_total += gain_risk_aversion
-        player.gain_euros = round(float(player.gain_total * C.CONVERSION_RATE), 2)
-
-        return {
-            "show_up_fee": int(C.SHOW_UP_FEE),
+        context = {
             "chosen_decision": vars["chosen_decision"],
             "invested": vars["invested"],
             "ball_color": vars["ball_color"],
             "initial_amount": int(vars["initial_amount"]),
             "profit_risk_aversion": int(vars["profit_risk_aversion"]),
-            "gain_risk_aversion": int(gain_risk_aversion),
-            "gain_total": int(player.gain_total),
-            "tg_role": tg_role,
-            "tg_gain": int(tg_gain) if tg_role else 0,
-            "converted_gain": player.gain_euros,
-        } | vars_tg
+            "tg_role": vars.get("tg_role"),
+            "rate_ra": str(config.EUR_PER_POINT_RA).replace(".", ","),
+            "rate_tg": str(config.EUR_PER_POINT_TG).replace(".", ","),
+            "fee_txt": eur(pay["fee_eur"]),
+            "ra_txt": eur(pay["ra_eur"]),
+            "tg_txt": eur(pay["tg_eur"]),
+            "total_txt": eur(pay["total_eur"]),
+        } | pay
+
+        if vars.get("tg_role"):
+            context |= {
+                "tg_endowment": int(vars["tg_endowment"]),
+                "tg_sent": int(vars["tg_sent"]),
+                "tg_multiplier": int(vars["tg_multiplier"]),
+                "tg_sent_back": int(vars["tg_sent_back"]),
+            }
+        return context
 
     def before_next_page(player: Player, timeout_happened):
         if config.BILENDI_ENABLED:

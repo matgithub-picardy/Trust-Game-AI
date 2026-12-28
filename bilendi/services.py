@@ -5,13 +5,9 @@ import config
 
 logger = logging.getLogger("bilendi")
 
-
 def compute_total_gain(participant):
-    show_up = float(config.SHOW_UP_FEE)
-    risk = float(participant.vars.get("total_risk_aversion", 0))
-    tg = float(participant.vars.get("tg_gain", 0))
-    return round(show_up + risk + tg, 2)
-
+    from payments import compute_payment
+    return compute_payment(participant.vars)["total_eur"]
 
 def validate_and_start(bilendi_id: str, participant_code: str):
     with transaction.atomic():

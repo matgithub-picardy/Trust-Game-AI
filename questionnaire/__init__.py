@@ -9,7 +9,7 @@ class C(BaseConstants):
     NUM_ROUNDS = 1
 
     ORDRES_ETAPES = config.ORDRES_ETAPES
-    SHOW_UP_FEE = config.SHOW_UP_FEE
+    # SHOW_UP_FEE = config.SHOW_UP_FEE
 
     Q1_CHOICES = config.Q1_CHOICES
     Q3_CHOICES = config.Q3_CHOICES
@@ -138,7 +138,6 @@ class Welcome(Page):
         player.ordre_etapes = C.ORDRES_ETAPES[n]
         player.session_group = n
         player.date = datetime.now().strftime("%d-%b-%y")
-        player.participant.vars["show_up_fee"] = C.SHOW_UP_FEE
 
 def go_back_live_method(player, data):
     if data.get('go_back'):

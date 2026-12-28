@@ -193,9 +193,13 @@ BILENDI_RECONNECT_TIMEOUT = int(os.getenv("BILENDI_RECONNECT_TIMEOUT", "300"))  
 # 5. FINANCES — Rémunération des participants
 # =============================================================================
 
-SHOW_UP_FEE = 2.5  # Montant fixe payé aux participants pour leur présence
+# Valeurs PROVISOIRES à fixer après simulation du gain moyen
+PARTICIPATION_FEE = 2.50   # Prime de participation, en euros
+EUR_PER_POINT_RA = 0.002   # Valeur d'un point de l'urne (1 500 points = 3 €)
+EUR_PER_POINT_TG = 0.25    # Valeur d'un point du jeu de confiance (10 points = 2,50 €)
 
-CONVERSION_RATE = 1.0  # Taux de conversion entre les points du jeu et la monnaie réelle
+# SHOW_UP_FEE = 2.5  # Montant fixe payé aux participants pour leur présence
+# CONVERSION_RATE = 1.0  # Taux de conversion entre les points du jeu et la monnaie réelle
 
 # =============================================================================
 # 5. TRUST GAME — Paramètres du jeu de confiance
@@ -264,7 +268,7 @@ RA_MAX_INVESTMENT = 500  # Investissement maximum autorisé dans cette tâche
 
 RA_BALL_NUMBER = 60  # Nombre de boules dans l'urne pour le tirage au sort
 
-RA_CONVERSION_RATE = 1.0  # Taux de conversion spécifique pour la tâche de risque
+# RA_CONVERSION_RATE = 1.0  # Taux de conversion spécifique pour la tâche de risque
 
 RA_PI_DIGITS = (  # Suite de décimales de Pi
     "141 592 653 589 793 238 462 643 383 279 502 884 197 169 399 375 10"

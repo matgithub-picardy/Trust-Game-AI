@@ -22,7 +22,7 @@ class C(BaseConstants):
     MAX_INVESTMENT = config.RA_MAX_INVESTMENT
     PI_DIGITS = config.RA_PI_DIGITS
     BALL_NUMBER = config.RA_BALL_NUMBER
-    CONVERSION_RATE = config.RA_CONVERSION_RATE
+    # CONVERSION_RATE = config.RA_CONVERSION_RATE
     FIELD_MAP = config.RA_FIELD_MAP
 
 
@@ -500,14 +500,7 @@ class GeneralInfo(Page):
 
     @staticmethod
     def vars_for_template(player: Player):
-        rate = C.CONVERSION_RATE
-        exemple1 = C.ENDOWMENT
-        exemple2 = exemple1 // 3
         return {
-            "rate": int(rate * 100),
-            "exemple1_euros": int(exemple1 * rate),
-            "exemple2": exemple2,
-            "exemple2_euros": int(exemple2 * rate),
             "endowment_display": format_points(C.ENDOWMENT),
         }
 

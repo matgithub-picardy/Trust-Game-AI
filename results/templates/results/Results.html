@@ -18,13 +18,13 @@
         <h3 class="result-section__title">
           <i class="fa-solid fa-handshake"></i> Participation
         </h3>
-        <p class="result-section__subtitle">Indemnité de présence</p>
+        <p class="result-section__subtitle">Prime de participation</p>
       </div>
     </div>
     <div class="result-section__body">
       <div class="result-row" id="row-showup">
-        <span class="result-row__label">Show-up fee</span>
-        <span class="result-row__value">{{ show_up_fee | to0 }}€</span>
+        <span class="result-row__label">Prime de participation</span>
+        <span class="result-row__value">{{ fee_txt }}</span>
       </div>
     </div>
   </div>
@@ -46,7 +46,7 @@
       </div>
       <div class="result-row" id="row-invested">
         <span class="result-row__label">Somme que vous aviez investie</span>
-        <span class="result-row__value">{{ invested }}</span>
+        <span class="result-row__value">{{ invested }} points</span>
       </div>
       <div class="result-row" id="row-ball">
         <span class="result-row__label">Couleur de la boule tirée</span>
@@ -54,26 +54,26 @@
       </div>
       <div class="result-row" id="row-initial">
         <span class="result-row__label">Somme initiale</span>
-        <span class="result-row__value">{{ initial_amount | to0 }}€</span>
+        <span class="result-row__value">{{ initial_amount }} points</span>
       </div>
       <div class="result-row" id="row-profit-ra">
         <span class="result-row__label">Profit du tirage</span>
-        <span class="result-row__value">{{ profit_risk_aversion | to0 }}€</span>
+        <span class="result-row__value">{{ profit_risk_aversion }} points</span>
       </div>
       <div class="result-row result-row--section-total" id="row-gain-ra">
-        <span class="result-row__label">Sous-total tirage au sort</span>
-        <span class="result-row__value">{{ gain_risk_aversion | to0 }}€</span>
+        <span class="result-row__label">Sous-total jeu de l'urne</span>
+        <span class="result-row__value">{{ ra_points }} points × {{ rate_ra }} € = {{ ra_txt }}</span>
       </div>
     </div>
   </div>
 
-  <!-- SECTION 3 — Jeu experimental -->
+  <!-- SECTION 3 — Jeu expérimental -->
   {% if tg_role %}
   <div class="result-section" id="section-trust-game">
     <div class="result-section__header">
       <div>
         <h3 class="result-section__title">
-          <i class="fa-solid fa-people-arrows"></i> Jeu experimental
+          <i class="fa-solid fa-people-arrows"></i> Jeu expérimental
         </h3>
         <p class="result-section__subtitle">Interaction avec votre partenaire</p>
       </div>
@@ -99,8 +99,8 @@
       </div>
       {% endif %}
       <div class="result-row result-row--section-total" id="row-tg-gain">
-        <span class="result-row__label">Sous-total Jeu experimental</span>
-        <span class="result-row__value">{{ tg_gain | to0 }}€</span>
+        <span class="result-row__label">Sous-total Jeu expérimental</span>
+        <span class="result-row__value">{{ tg_points }} points × {{ rate_tg }} € = {{ tg_txt }}</span>
       </div>
     </div>
   </div>
@@ -115,13 +115,9 @@
       </div>
     </div>
     <div class="result-section__body">
-      <div class="result-row result-row--total" id="row-total">
-        <span class="result-row__label">Gain total (€)</span>
-        <span class="result-row__value">{{ gain_total | to0 }}€</span>
-      </div>
       <div class="result-row result-row--total result-row--euros" id="row-euros">
-        <span class="result-row__label">Gain total (€)</span>
-        <span class="result-row__value result-row__value--big">{{ converted_gain }}</span>
+        <span class="result-row__label">Rémunération totale</span>
+        <span class="result-row__value result-row__value--big">{{ total_txt }}</span>
       </div>
     </div>
   </div>
