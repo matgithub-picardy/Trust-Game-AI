@@ -2986,3 +2986,15 @@ html {
 /* Curseur de l'urne : poignée cachée avant le premier clic */
 #amount_slider.untouched::-webkit-slider-thumb { opacity: 0; }
 #amount_slider.untouched::-moz-range-thumb { opacity: 0; }
+
+/* Titre oTree : ne pas reprendre le style du bandeau fixe .page-header */
+.otree-title.page-header {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border-bottom: none;
+}
+.otree-title:empty {
+  display: none;
+}
