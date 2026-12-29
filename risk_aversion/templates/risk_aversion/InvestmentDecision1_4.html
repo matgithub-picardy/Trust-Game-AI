@@ -205,15 +205,15 @@
             <div class="token-input">
                 <div class="token-input__row">
                     <div class="token-input__slider-wrap">
+                        <input type="hidden" name="{{ field_name }}" id="amount_value" value="">
                         <input
                             type="range"
                             id="amount_slider"
-                            name="{{ field_name }}"
-                            min="-1"
-                            max="{{ C.MAX_INVESTMENT }}" 
-                            value="-1"
-                            step="1"
-                            required>
+                            class="untouched"
+                            min="0"
+                            max="{{ C.MAX_INVESTMENT }}"
+                            value="250"
+                            step="1">
                     </div>
                 </div>
                 <div id="amount_error" class="token-input__error">
@@ -256,15 +256,15 @@
     var slider = document.getElementById('amount_slider');
     if (!slider) return;
 
-    // Restauration depuis localStorage
+        // Restauration depuis localStorage (retour sur la page)
     var saved = localStorage.getItem(STORAGE_KEY);
-    if (saved !== null && saved !== '') {
+    if (saved !== null && saved !== '' && saved !== '-1') {
       slider.value = saved;
-      slider.dispatchEvent(new Event('change'));
+      slider.dispatchEvent(new Event('input'));
     }
 
-    // Sauvegarde à chaque changement
-    slider.addEventListener('change', function() {
+    // Sauvegarde à chaque mouvement
+    slider.addEventListener('input', function() {
       localStorage.setItem(STORAGE_KEY, this.value);
     });
 

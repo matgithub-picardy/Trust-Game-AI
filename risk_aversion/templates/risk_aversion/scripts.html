@@ -1,6 +1,6 @@
 <script>
   current_decision = parseInt("{{real_current_decision}}");
-  const selectInput = document.querySelector('input[name="{{ field_name }}"]') || document.querySelector("select[name={{ field_name }}]");
+    const selectInput = document.getElementById("amount_slider");
   const max_investment = parseFloat("{{C.MAX_INVESTMENT }}");
   const kept = document.getElementById("kept");
   const gains_if_yellow = document.getElementById("gains_if_yellow");
@@ -8,7 +8,7 @@
 
   function updateMessage() {
     const invested = selectInput.value;
-    if (invested === "-1") {
+    if (selectInput.classList.contains("untouched")) {
       kept.innerHTML = "Déplacez le curseur pour répartir les " + max_investment + " points entre points investis et points non-investis.";
       gains_if_yellow.textContent = "";
       gains_if_purple.textContent = "";
@@ -95,7 +95,11 @@
   }
 
   if (selectInput) {
-    selectInput.addEventListener("input", updateMessage);
+    selectInput.addEventListener("input", function () {
+      selectInput.classList.remove("untouched");
+      document.getElementById("amount_value").value = selectInput.value;
+      updateMessage();
+    });
     document.addEventListener("DOMContentLoaded", updateMessage);
   }
 </script>

@@ -2982,3 +2982,7 @@ html {
     35%       { opacity: 1;    transform: scale(1); }
     50%, 100% { opacity: 0.55; transform: scale(0.95); }
 }
+
+/* Curseur de l'urne : poignée cachée avant le premier clic */
+#amount_slider.untouched::-webkit-slider-thumb { opacity: 0; }
+#amount_slider.untouched::-moz-range-thumb { opacity: 0; }
