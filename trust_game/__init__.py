@@ -29,18 +29,8 @@ class C(BaseConstants):
 
 
 class Subsession(BaseSubsession):
-    """Gère la création de la session et l'attribution des options de chat au démarrage."""
-
-    def creating_session(self):
-        """Initialisation des paramètres spécifiques pour chaque joueur au début de la session."""
-        demo_mode = self.session.config.get("demo_mode", False)
-        for player in self.get_players():
-            set_chat_options(player)
-            if demo_mode:
-                player.popup_accepted = True
-                set_partner_id(player)
-                if player.id_in_group == 1 and player.gpt_behavior == C.NO_GPT_BEHAVIOR:
-                    player.gpt_behavior = "Neutre"
+    """Sous-session du jeu de confiance (attribution des traitements : voir creating_session)."""
+    pass
 
 
 class Group(BaseGroup):
@@ -148,6 +138,24 @@ def set_chat_options(player: Player):
     participant_id = player.participant.id_in_session
     index = ((participant_id - 1) // 2) % nb_behaviors
     player.gpt_behavior = behaviors[index]
+
+
+def creating_session(subsession: Subsession):
+    """
+    Attribue les traitements à la création de la session.
+
+    oTree n'appelle creating_session que s'il est défini au niveau du module :
+    placé comme méthode de Subsession, il était ignoré et chaque joueur.se
+    gardait la valeur GPT_BEHAVIOR du fichier .env.
+    """
+    demo_mode = subsession.session.config.get("demo_mode", False)
+    for player in subsession.get_players():
+        set_chat_options(player)
+        if demo_mode:
+            player.popup_accepted = True
+            set_partner_id(player)
+            if player.id_in_group == 1 and player.gpt_behavior == C.NO_GPT_BEHAVIOR:
+                player.gpt_behavior = "Neutre"
 
 
 class BaseQuiz(Page):
