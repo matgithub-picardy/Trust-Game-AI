@@ -73,7 +73,7 @@ class Player(BasePlayer):
     q8 = models.IntegerField(label="Q8. Je pense que les outils d'IA peuvent facilement se tromper ou donner de mauvais conseils. (R)", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
     q9 = models.IntegerField(label="Q9. Je me sens à l'aise à l'idée de laisser une IA influencer certaines de mes décisions.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
     q10 = models.IntegerField(label="Q10. Je vérifie systématiquement les réponses d'une IA avant d'agir en conséquence. (R)", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q11 = models.IntegerField(label="Q11. Je considère que les outils d'IA actuels sont globalement compétents dans tâches pour lesquelles ils sont conçus.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q11 = models.IntegerField(label="Q11. Je considère que les outils d'IA actuels sont globalement compétents dans les tâches pour lesquelles ils sont conçus.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
     q12 = models.IntegerField(label="Q12. Je pense que les systèmes d'IA sont suffisamment transparents sur leur fonctionnement et leurs limites.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
 
     # ==== PARTIE 3 ====
