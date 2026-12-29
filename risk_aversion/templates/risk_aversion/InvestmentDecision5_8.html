@@ -5,7 +5,12 @@
 {% block content %}
 <div class="experiment-card">
 
-<span class="eyebrow">Décision n°{{ real_current_decision }}</span>
+<span class="eyebrow">
+{% if real_current_decision == 5 %}Choix d'une urne · composition connue · points à gagner{% endif %}
+{% if real_current_decision == 6 %}Choix d'une urne · composition inconnue · points à gagner{% endif %}
+{% if real_current_decision == 7 %}Choix d'une urne · composition connue · points à perdre{% endif %}
+{% if real_current_decision == 8 %}Choix d'une urne · composition inconnue · points à perdre{% endif %}
+</span>
 
 <div class="alert-box">
   Vous devez prendre ici une décision. <br><br>
@@ -14,7 +19,7 @@
 </div>
 
 <p>
-  Vous allez maintenant choisir une <strong>urne parmi plusieurs urnes</strong> pour déteminer le tirage au sort qui sera effectué pour cette décision.
+  Vous allez maintenant choisir une <strong>urne parmi plusieurs urnes</strong> pour déterminer le tirage au sort qui sera effectué pour cette décision.
 </p>
 
 <p>
