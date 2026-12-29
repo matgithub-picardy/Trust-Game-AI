@@ -3,10 +3,19 @@
 
 {% block content %}
 
-<span class="eyebrow">Décision n°{{ real_current_decision }}</span>
+<span class="eyebrow">
+{% if real_current_decision == 1 %}Urne connue · points non investis conservés{% endif %}
+{% if real_current_decision == 2 %}Urne inconnue · points non investis conservés{% endif %}
+{% if real_current_decision == 3 %}Urne connue · points non investis perdus{% endif %}
+{% if real_current_decision == 4 %}Urne inconnue · points non investis perdus{% endif %}
+</span>
 
 <div>
-    Vous participez maintenant à un jeu de décision où une boule est extraite au hasard d'une urne. Vous possédez toujours à ce stade vos <strong>{{ payoff_display }}</strong> initiaux. 
+    Dans ce jeu, une boule est tirée au hasard dans une urne. Vous
+    {% if real_current_decision == 1 or real_current_decision == 3 %}connaissez{% else %}ne connaissez pas{% endif %}
+    la composition de l'urne. Les points que vous n'investissez pas sont
+    {% if real_current_decision == 1 or real_current_decision == 2 %}conservés{% else %}perdus{% endif %}.
+    Vous possédez toujours à ce stade vos <strong>{{ payoff_display }}</strong> initiaux.
     
     <br>
     <br>
