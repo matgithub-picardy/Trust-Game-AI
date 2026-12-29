@@ -18,22 +18,24 @@
 <script>
 /* ── Header + progression Rouille & Parchemin ── */
 (function() {
-  const STEPS = ['Questionnaire', "Jeu de l'urne", 'Jeu experimental', 'Résultats'];
-  const stepMap = {
-    'questionnaire': 1,
-    'risk_aversion': 2,
-    'trust_game':    3,
-    'tg':            3,
-    'results':       4,
+  // Nom affiché pour chaque module compté dans la progression
+  const LABELS = {
+    'questionnaire': 'Questionnaire',
+    'risk_aversion': "Jeu de l'urne",
+    'trust_game':    'Jeu expérimental',
+    'results':       'Résultats',
   };
-  const TOTAL = 4;
+  // Ordre réel des modules dans cette session (groupe 1, 2 ou 3)
+  const APP_SEQUENCE = {{ session.config.app_sequence|json }};
+  const APPS = APP_SEQUENCE.filter(function (app) { return app in LABELS; });
+  const STEPS = APPS.map(function (app) { return LABELS[app]; });
+  const TOTAL = STEPS.length;
+
   const path = window.location.pathname;
   let stepNum = null;
-  for (const [key, val] of Object.entries(stepMap)) {
-    if (path.includes('/' + key + '/') || path.includes('/' + key)) {
-      stepNum = val; break;
-    }
-  }
+  APPS.forEach(function (app, i) {
+    if (path.includes('/' + app + '/')) stepNum = i + 1;
+  });
   if (!stepNum) return;
 
   document.addEventListener('DOMContentLoaded', function() {
