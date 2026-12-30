@@ -15,7 +15,6 @@ class C(BaseConstants):
     Q3_CHOICES = config.Q3_CHOICES
     Q4_CHOICES = config.Q4_CHOICES
     LIKERT_7_CHOICES = config.LIKERT_7_CHOICES
-    LIKERT_5_CHOICES = config.LIKERT_5_CHOICES
     Q33_CHOICES = config.Q33_CHOICES
     Q34_CHOICES = config.Q34_CHOICES
     Q35_CHOICES = config.Q35_CHOICES
@@ -77,13 +76,13 @@ class Player(BasePlayer):
     q12 = models.IntegerField(label="Q12. Je pense que les systèmes d'IA sont suffisamment transparents sur leur fonctionnement et leurs limites.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
 
     # ==== PARTIE 3 ====
-    q13 = models.IntegerField(label="Q13. L'essor de l'IA me préoccupe pour l'avenir de l'emploi.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q14 = models.IntegerField(label="Q14. Je crains que les outils d'IA ne soient utilisés pour manipuler les comportements humains.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q15 = models.IntegerField(label="Q15. Je pense que les IA reproduisent des biais qui les rendent injustes envers certains groupes de personnes.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q16 = models.IntegerField(label="Q16. L'utilisation généralisée de l'IA dans la société me rend globalement mal à l'aise.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q17 = models.IntegerField(label="Q17. Je m'inquiète de l'impact de l'IA sur la protection de ma vie privée et de mes données personnelles.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q18 = models.IntegerField(label="Q18. Je me sens capable de détecter quand une IA essaie d'orienter mes choix ou mes opinions.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q19 = models.IntegerField(label="Q19. Je crains que le recours croissant à l'IA ne réduise progressivement notre capacité à penser et décider par nous-mêmes.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q13 = models.IntegerField(label="Q13. L'essor de l'IA me préoccupe pour l'avenir de l'emploi.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q14 = models.IntegerField(label="Q14. Je crains que les outils d'IA ne soient utilisés pour manipuler les comportements humains.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q15 = models.IntegerField(label="Q15. Je pense que les IA reproduisent des biais qui les rendent injustes envers certains groupes de personnes.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q16 = models.IntegerField(label="Q16. L'utilisation généralisée de l'IA dans la société me rend globalement mal à l'aise.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q17 = models.IntegerField(label="Q17. Je m'inquiète de l'impact de l'IA sur la protection de ma vie privée et de mes données personnelles.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q18 = models.IntegerField(label="Q18. Je me sens capable de détecter quand une IA essaie d'orienter mes choix ou mes opinions.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q19 = models.IntegerField(label="Q19. Je crains que le recours croissant à l'IA ne réduise progressivement notre capacité à penser et décider par nous-mêmes.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
 
     # ==== PARTIE 4 (SVO) ====
     svo_item_1 = models.IntegerField(choices=C.SVO_CHOICES, widget=widgets.RadioSelect)
@@ -94,20 +93,20 @@ class Player(BasePlayer):
     svo_item_6 = models.IntegerField(choices=C.SVO_CHOICES, widget=widgets.RadioSelect)
 
     # ==== PARTIE 5 ====
-    q20 = models.IntegerField(label="Q20. Si quelqu'un me rend service, je fais tout mon possible pour lui rendre la pareille, même si cela me prend du temps ou me coûte quelque chose.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q21 = models.IntegerField(label="Q21. Je m'efforce d'aider les personnes qui m'ont aidé par le passé, même lorsque cela représente un effort de ma part.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q22 = models.IntegerField(label="Q22. Si quelqu'un me cause du tort intentionnellement, je cherche à rétablir l'équité, même si cela a un coût pour moi.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q23 = models.IntegerField(label="Q23. Lorsque quelqu'un m'a traité injustement, je cherche à lui faire comprendre que ce comportement a des conséquences.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q24 = models.IntegerField(label="Q24. Je fais volontiers confiance à un inconnu, même sans aucune garantie de sa part.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q25 = models.IntegerField(label="Q25. Je préfère renoncer à un gain personnel plutôt que de profiter d'une situation au détriment d'une autre personne.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q20 = models.IntegerField(label="Q20. Si quelqu'un me rend service, je fais tout mon possible pour lui rendre la pareille, même si cela me prend du temps ou me coûte quelque chose.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q21 = models.IntegerField(label="Q21. Je m'efforce d'aider les personnes qui m'ont aidé par le passé, même lorsque cela représente un effort de ma part.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q22 = models.IntegerField(label="Q22. Si quelqu'un me cause du tort intentionnellement, je suis prêt.e à réagir de la même manière envers cette personne, même si cela a un coût pour moi.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q23 = models.IntegerField(label="Q23. Lorsque quelqu'un m'a traité.e injustement, je cherche à lui faire comprendre que ce comportement a des conséquences.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q24 = models.IntegerField(label="Q24. Je fais volontiers confiance à un inconnu, même sans aucune garantie de sa part.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q25 = models.IntegerField(label="Q25. Je préfère renoncer à un gain personnel plutôt que de profiter d'une situation au détriment d'une autre personne.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
 
     # ==== PARTIE 6 ====
-    q26 = models.IntegerField(label="Q26. En général, on peut faire confiance aux gens.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q27 = models.IntegerField(label="Q27. La plupart des gens essaient d'être honnêtes dans leurs rapports aux autres.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q28 = models.IntegerField(label="Q28. On ne peut jamais être trop prudent dans ses relations avec les autres. (R)", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q29 = models.IntegerField(label="Q29. La plupart des gens profiteraient de vous si l'occasion se présentait. (R)", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q30 = models.IntegerField(label="Q30. La plupart des gens respectent les règles et les normes sociales même lorsque personne ne les surveille.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
-    q31 = models.IntegerField(label="Q31. Je pense que la majorité des gens ont de bonnes intentions envers autrui.", choices=C.LIKERT_5_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q26 = models.IntegerField(label="Q26. En général, on peut faire confiance aux gens.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q27 = models.IntegerField(label="Q27. La plupart des gens essaient d'être honnêtes dans leurs rapports aux autres.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q28 = models.IntegerField(label="Q28. On ne peut jamais être trop prudent dans ses relations avec les autres. (R)", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q29 = models.IntegerField(label="Q29. La plupart des gens profiteraient de vous si l'occasion se présentait. (R)", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q30 = models.IntegerField(label="Q30. La plupart des gens respectent les règles et les normes sociales même lorsque personne ne les surveille.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
+    q31 = models.IntegerField(label="Q31. Je pense que la majorité des gens ont de bonnes intentions envers autrui.", choices=C.LIKERT_7_CHOICES, widget=widgets.RadioSelectHorizontal)
 
     # ==== PARTIE 7 ====
     q32 = models.IntegerField(label="Q32. Quel est votre âge ? (en années)")

@@ -268,8 +268,6 @@ RA_MAX_INVESTMENT = 500  # Investissement maximum autorisé dans cette tâche
 
 RA_BALL_NUMBER = 60  # Nombre de boules dans l'urne pour le tirage au sort
 
-# RA_CONVERSION_RATE = 1.0  # Taux de conversion spécifique pour la tâche de risque
-
 RA_PI_DIGITS = (  # Suite de décimales de Pi
     "141 592 653 589 793 238 462 643 383 279 502 884 197 169 399 375 10"
     "5 820 974 944 592 307 816 406 286 208 998 628 034 825 342 117 067 9"
@@ -323,16 +321,6 @@ Q4_CHOICES = [  # Options de réponse pour le niveau de formation en IA
 ]
 
 LIKERT_7_CHOICES = [  # Échelle de Likert à 7 points (accord/désaccord)
-    [1, "1 - Pas du tout d'accord"],
-    [2, "2"],
-    [3, "3"],
-    [4, "4 - Ni d'accord ni en désaccord"],
-    [5, "5"],
-    [6, "6"],
-    [7, "7 - Tout à fait d'accord"],
-]
-
-LIKERT_5_CHOICES = [  # Échelle de Likert à 5 points (accord/désaccord)
     [1, "1 - Pas du tout d'accord"],
     [2, "2"],
     [3, "3"],
